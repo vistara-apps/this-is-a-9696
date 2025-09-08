@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Style Weaver</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      width: 360px;
+      min-height: 400px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #0f172a;
+      color: #e2e8f0;
+      font-size: 14px;
+    }
+
+    .header {
+      padding: 20px;
+      background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+      border-bottom: 1px solid #334155;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .logo-icon {
+      width: 24px;
+      height: 24px;
+      background: #3b82f6;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .logo-text {
+      font-size: 16px;
+      font-weight: 600;
+      color: #f1f5f9;
+    }
+
+    .tagline {
+      font-size: 12px;
+      color: #94a3b8;
+    }
+
+    .main {
+      padding: 20px;
+    }
+
+    .capture-section {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .capture-btn {
+      width: 100%;
+      padding: 12px 16px;
+      background: #3b82f6;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .capture-btn:hover {
+      background: #2563eb;
+      transform: translateY(-1px);
+    }
+
+    .capture-btn:active {
+      transform: translateY(0);
+    }
+
+    .capture-btn.capturing {
+      background: #10b981;
+      animation: pulse 2s infinite;
+    }
+
+    .capture-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .instructions {
+      font-size: 12px;
+      color: #64748b;
+      margin-top: 8px;
+      line-height: 1.4;
+    }
+
+    .recent-styles {
+      margin-top: 24px;
+    }
+
+    .section-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: #f1f5f9;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .style-count {
+      font-size: 11px;
+      color: #64748b;
+      font-weight: normal;
+    }
+
+    .styles-list {
+      max-height: 200px;
+      overflow-y: auto;
+    }
+
+    .style-item {
+      padding: 12px;
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 6px;
+      margin-bottom: 8px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .style-item:hover {
+      background: #334155;
+      border-color: #475569;
+    }
+
+    .style-preview {
+      font-size: 13px;
+      margin-bottom: 6px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .style-info {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      color: #64748b;
+    }
+
+    .style-source {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 150px;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 32px 16px;
+      color: #64748b;
+    }
+
+    .empty-icon {
+      width: 48px;
+      height: 48px;
+      background: #1e293b;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 12px;
+    }
+
+    .footer {
+      padding: 16px 20px;
+      border-top: 1px solid #334155;
+      background: #0f172a;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-link {
+      color: #64748b;
+      text-decoration: none;
+      font-size: 12px;
+      transition: color 0.2s;
+    }
+
+    .footer-link:hover {
+      color: #3b82f6;
+    }
+
+    .status-indicator {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      margin-right: 6px;
+    }
+
+    .status-active {
+      background: #10b981;
+      animation: pulse 2s infinite;
+    }
+
+    .status-inactive {
+      background: #64748b;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+
+    .scrollbar::-webkit-scrollbar {
+      width: 4px;
+    }
+
+    .scrollbar::-webkit-scrollbar-track {
+      background: #1e293b;
+    }
+
+    .scrollbar::-webkit-scrollbar-thumb {
+      background: #475569;
+      border-radius: 2px;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="logo">
+      <div class="logo-icon">
+        <svg width="16" height="16" fill="white" viewBox="0 0 24 24">
+          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+        </svg>
+      </div>
+      <span class="logo-text">Style Weaver</span>
+    </div>
+    <div class="tagline">Capture web styles instantly</div>
+  </div>
+
+  <div class="main">
+    <div class="capture-section">
+      <button id="captureBtn" class="capture-btn">
+        <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+        </svg>
+        <span id="captureText">Start Capture</span>
+      </button>
+      <div class="instructions">
+        Click to activate capture mode, then click any text element on the page to extract its styles.
+      </div>
+    </div>
+
+    <div class="recent-styles">
+      <div class="section-title">
+        Recent Captures
+        <span class="style-count" id="styleCount">0 styles</span>
+      </div>
+      <div id="stylesList" class="styles-list scrollbar">
+        <div class="empty-state">
+          <div class="empty-icon">
+            <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+            </svg>
+          </div>
+          <div>No styles captured yet</div>
+          <div style="font-size: 11px; margin-top: 4px;">Use the capture button to get started</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="footer-links">
+      <a href="#" class="footer-link" id="openWebApp">Open Web App</a>
+      <a href="#" class="footer-link" id="settingsLink">Settings</a>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
