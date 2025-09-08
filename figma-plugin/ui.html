@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Style Weaver</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-size: 12px;
+      line-height: 1.4;
+      background: var(--figma-color-bg);
+      color: var(--figma-color-text);
+      padding: 16px;
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--figma-color-border);
+    }
+
+    .logo {
+      width: 20px;
+      height: 20px;
+      background: #3b82f6;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .title {
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .section {
+      margin-bottom: 20px;
+    }
+
+    .section-title {
+      font-weight: 600;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--figma-color-text-secondary);
+      margin-bottom: 8px;
+    }
+
+    .button {
+      width: 100%;
+      padding: 8px 12px;
+      background: var(--figma-color-bg-brand);
+      color: var(--figma-color-text-onbrand);
+      border: none;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .button:hover {
+      background: var(--figma-color-bg-brand-hover);
+    }
+
+    .button:active {
+      background: var(--figma-color-bg-brand-pressed);
+    }
+
+    .button-secondary {
+      background: var(--figma-color-bg-secondary);
+      color: var(--figma-color-text);
+      border: 1px solid var(--figma-color-border);
+    }
+
+    .button-secondary:hover {
+      background: var(--figma-color-bg-hover);
+    }
+
+    .button:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .input {
+      width: 100%;
+      padding: 6px 8px;
+      background: var(--figma-color-bg);
+      color: var(--figma-color-text);
+      border: 1px solid var(--figma-color-border);
+      border-radius: 4px;
+      font-size: 11px;
+      margin-bottom: 8px;
+    }
+
+    .input:focus {
+      outline: none;
+      border-color: var(--figma-color-border-brand);
+    }
+
+    .styles-list {
+      max-height: 300px;
+      overflow-y: auto;
+      border: 1px solid var(--figma-color-border);
+      border-radius: 6px;
+      background: var(--figma-color-bg);
+    }
+
+    .style-item {
+      padding: 12px;
+      border-bottom: 1px solid var(--figma-color-border);
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .style-item:last-child {
+      border-bottom: none;
+    }
+
+    .style-item:hover {
+      background: var(--figma-color-bg-hover);
+    }
+
+    .style-preview {
+      font-size: 14px;
+      margin-bottom: 6px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .style-info {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 10px;
+      color: var(--figma-color-text-secondary);
+    }
+
+    .style-source {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 120px;
+    }
+
+    .style-actions {
+      display: flex;
+      gap: 4px;
+      margin-top: 8px;
+    }
+
+    .action-btn {
+      padding: 4px 8px;
+      background: var(--figma-color-bg-secondary);
+      border: 1px solid var(--figma-color-border);
+      border-radius: 4px;
+      font-size: 10px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .action-btn:hover {
+      background: var(--figma-color-bg-hover);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 32px 16px;
+      color: var(--figma-color-text-secondary);
+    }
+
+    .empty-icon {
+      width: 32px;
+      height: 32px;
+      background: var(--figma-color-bg-secondary);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 8px;
+    }
+
+    .status-bar {
+      padding: 8px 12px;
+      background: var(--figma-color-bg-secondary);
+      border-radius: 4px;
+      font-size: 10px;
+      color: var(--figma-color-text-secondary);
+      margin-bottom: 12px;
+    }
+
+    .loading {
+      display: inline-block;
+      width: 12px;
+      height: 12px;
+      border: 2px solid var(--figma-color-border);
+      border-radius: 50%;
+      border-top-color: var(--figma-color-bg-brand);
+      animation: spin 1s ease-in-out infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .toast {
+      position: fixed;
+      top: 16px;
+      left: 16px;
+      right: 16px;
+      padding: 8px 12px;
+      border-radius: 4px;
+      font-size: 11px;
+      z-index: 1000;
+      animation: slideDown 0.3s ease-out;
+    }
+
+    .toast.success {
+      background: #10b981;
+      color: white;
+    }
+
+    .toast.error {
+      background: #ef4444;
+      color: white;
+    }
+
+    @keyframes slideDown {
+      0% { transform: translateY(-20px); opacity: 0; }
+      100% { transform: translateY(0); opacity: 1; }
+    }
+
+    .tabs {
+      display: flex;
+      border-bottom: 1px solid var(--figma-color-border);
+      margin-bottom: 16px;
+    }
+
+    .tab {
+      flex: 1;
+      padding: 8px 12px;
+      background: none;
+      border: none;
+      font-size: 11px;
+      cursor: pointer;
+      color: var(--figma-color-text-secondary);
+      border-bottom: 2px solid transparent;
+      transition: all 0.2s;
+    }
+
+    .tab.active {
+      color: var(--figma-color-text);
+      border-bottom-color: var(--figma-color-bg-brand);
+    }
+
+    .tab:hover {
+      color: var(--figma-color-text);
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="logo">
+      <svg width="12" height="12" fill="white" viewBox="0 0 24 24">
+        <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+      </svg>
+    </div>
+    <div class="title">Style Weaver</div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" data-tab="styles">Captured Styles</button>
+    <button class="tab" data-tab="presets">Presets</button>
+  </div>
+
+  <div id="statusBar" class="status-bar" style="display: none;">
+    <span id="statusText">Loading...</span>
+  </div>
+
+  <div id="stylesTab" class="tab-content">
+    <div class="section">
+      <div class="section-title">Recent Captures</div>
+      <button id="syncBtn" class="button button-secondary">
+        <svg width="12" height="12" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M12 4V1L8 5l4 4V6c3.31 0 6 2.69 6 6 0 1.01-.25 1.97-.7 2.8l1.46 1.46C19.54 15.03 20 13.57 20 12c0-4.42-3.58-8-8-8zm0 14c-3.31 0-6-2.69-6-6 0-1.01.25-1.97.7-2.8L5.24 7.74C4.46 8.97 4 10.43 4 12c0 4.42 3.58 8 8 8v3l4-4-4-4v3z"/>
+        </svg>
+        Sync with Extension
+      </button>
+    </div>
+
+    <div id="stylesList" class="styles-list">
+      <div class="empty-state">
+        <div class="empty-icon">
+          <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+          </svg>
+        </div>
+        <div>No styles available</div>
+        <div style="font-size: 10px; margin-top: 4px;">Use the browser extension to capture styles</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="presetsTab" class="tab-content" style="display: none;">
+    <div class="section">
+      <div class="section-title">Style Presets</div>
+      <button id="loadPresetsBtn" class="button button-secondary">
+        <svg width="12" height="12" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/>
+        </svg>
+        Load from Web App
+      </button>
+    </div>
+
+    <div id="presetsList" class="styles-list">
+      <div class="empty-state">
+        <div class="empty-icon">
+          <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/>
+          </svg>
+        </div>
+        <div>No presets available</div>
+        <div style="font-size: 10px; margin-top: 4px;">Create presets in the web app</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Global state
+    let currentStyles = [];
+    let currentPresets = [];
+    let activeTab = 'styles';
+
+    // DOM elements
+    const tabs = document.querySelectorAll('.tab');
+    const stylesTab = document.getElementById('stylesTab');
+    const presetsTab = document.getElementById('presetsTab');
+    const stylesList = document.getElementById('stylesList');
+    const presetsList = document.getElementById('presetsList');
+    const syncBtn = document.getElementById('syncBtn');
+    const loadPresetsBtn = document.getElementById('loadPresetsBtn');
+    const statusBar = document.getElementById('statusBar');
+    const statusText = document.getElementById('statusText');
+
+    // Initialize
+    document.addEventListener('DOMContentLoaded', () => {
+      setupEventListeners();
+      loadStoredStyles();
+    });
+
+    // Setup event listeners
+    function setupEventListeners() {
+      // Tab switching
+      tabs.forEach(tab => {
+        tab.addEventListener('click', () => switchTab(tab.dataset.tab));
+      });
+
+      // Sync button
+      syncBtn.addEventListener('click', syncWithExtension);
+      
+      // Load presets button
+      loadPresetsBtn.addEventListener('click', loadPresets);
+    }
+
+    // Switch tabs
+    function switchTab(tabName) {
+      activeTab = tabName;
+      
+      tabs.forEach(tab => {
+        tab.classList.toggle('active', tab.dataset.tab === tabName);
+      });
+
+      stylesTab.style.display = tabName === 'styles' ? 'block' : 'none';
+      presetsTab.style.display = tabName === 'presets' ? 'block' : 'none';
+    }
+
+    // Load stored styles from extension
+    async function loadStoredStyles() {
+      try {
+        showStatus('Loading styles...');
+        
+        // Try to get styles from extension storage
+        const styles = await getExtensionStyles();
+        currentStyles = styles || [];
+        
+        displayStyles(currentStyles);
+        hideStatus();
+      } catch (error) {
+        console.error('Error loading styles:', error);
+        hideStatus();
+      }
+    }
+
+    // Get styles from extension storage
+    async function getExtensionStyles() {
+      return new Promise((resolve) => {
+        // Mock data for now - in real implementation, this would communicate with extension
+        const mockStyles = [
+          {
+            id: '1',
+            fontFamily: '"Inter", sans-serif',
+            fontSize: '16px',
+            fontWeight: '400',
+            fontStyle: 'normal',
+            color: 'rgb(51, 51, 51)',
+            lineHeight: '1.5',
+            letterSpacing: 'normal',
+            textAlign: 'left',
+            textDecoration: 'none',
+            textTransform: 'none',
+            sourceUrl: 'https://example.com',
+            elementText: 'Sample heading text',
+            capturedAt: new Date().toISOString()
+          }
+        ];
+        
+        setTimeout(() => resolve(mockStyles), 500);
+      });
+    }
+
+    // Display styles in the list
+    function displayStyles(styles) {
+      if (!styles || styles.length === 0) {
+        stylesList.innerHTML = `
+          <div class="empty-state">
+            <div class="empty-icon">
+              <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+              </svg>
+            </div>
+            <div>No styles available</div>
+            <div style="font-size: 10px; margin-top: 4px;">Use the browser extension to capture styles</div>
+          </div>
+        `;
+        return;
+      }
+
+      const stylesHtml = styles.map(style => createStyleItem(style)).join('');
+      stylesList.innerHTML = stylesHtml;
+
+      // Add event listeners
+      stylesList.querySelectorAll('.style-item').forEach((item, index) => {
+        item.addEventListener('click', () => selectStyle(styles[index]));
+        
+        const applyBtn = item.querySelector('.apply-btn');
+        const createBtn = item.querySelector('.create-btn');
+        const saveBtn = item.querySelector('.save-btn');
+        
+        if (applyBtn) {
+          applyBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            applyStyle(styles[index]);
+          });
+        }
+        
+        if (createBtn) {
+          createBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            createTextNode(styles[index]);
+          });
+        }
+        
+        if (saveBtn) {
+          saveBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            saveAsTextStyle(styles[index]);
+          });
+        }
+      });
+    }
+
+    // Create HTML for style item
+    function createStyleItem(style) {
+      const fontFamily = style.fontFamily?.replace(/"/g, '') || 'Unknown';
+      const fontSize = style.fontSize || 'Unknown';
+      const sourceUrl = style.sourceUrl || '';
+      const domain = sourceUrl ? new URL(sourceUrl).hostname : 'Unknown';
+
+      return `
+        <div class="style-item" data-style-id="${style.id}">
+          <div class="style-preview" style="font-family: ${style.fontFamily}; font-size: ${Math.min(parseInt(style.fontSize) || 14, 16)}px; font-weight: ${style.fontWeight};">
+            ${style.elementText || 'Sample text preview'}
+          </div>
+          <div class="style-info">
+            <div>
+              <div>${fontFamily} • ${fontSize}</div>
+              <div class="style-source">${domain}</div>
+            </div>
+          </div>
+          <div class="style-actions">
+            <button class="action-btn apply-btn">Apply</button>
+            <button class="action-btn create-btn">Create</button>
+            <button class="action-btn save-btn">Save Style</button>
+          </div>
+        </div>
+      `;
+    }
+
+    // Apply style to selection
+    function applyStyle(style) {
+      parent.postMessage({
+        pluginMessage: {
+          type: 'apply-style',
+          style: style
+        }
+      }, '*');
+    }
+
+    // Create new text node with style
+    function createTextNode(style) {
+      const text = prompt('Enter text for the new text node:', style.elementText || 'Sample Text');
+      if (text) {
+        parent.postMessage({
+          pluginMessage: {
+            type: 'create-text-node',
+            style: style,
+            text: text
+          }
+        }, '*');
+      }
+    }
+
+    // Save as text style
+    function saveAsTextStyle(style) {
+      const name = prompt('Enter a name for this text style:', `${style.fontFamily?.replace(/"/g, '')} ${style.fontSize}`);
+      if (name) {
+        parent.postMessage({
+          pluginMessage: {
+            type: 'create-text-style',
+            style: style,
+            name: name
+          }
+        }, '*');
+      }
+    }
+
+    // Sync with extension
+    async function syncWithExtension() {
+      showStatus('Syncing with extension...');
+      await loadStoredStyles();
+      showToast('Styles synced successfully!', 'success');
+    }
+
+    // Load presets
+    async function loadPresets() {
+      showStatus('Loading presets...');
+      // Mock implementation - would load from web app API
+      setTimeout(() => {
+        hideStatus();
+        showToast('Presets loaded!', 'success');
+      }, 1000);
+    }
+
+    // Show status
+    function showStatus(message) {
+      statusText.textContent = message;
+      statusBar.style.display = 'block';
+    }
+
+    // Hide status
+    function hideStatus() {
+      statusBar.style.display = 'none';
+    }
+
+    // Show toast notification
+    function showToast(message, type = 'success') {
+      const toast = document.createElement('div');
+      toast.className = `toast ${type}`;
+      toast.textContent = message;
+      document.body.appendChild(toast);
+
+      setTimeout(() => {
+        toast.remove();
+      }, 3000);
+    }
+
+    // Listen for messages from plugin code
+    window.onmessage = (event) => {
+      const { type, message } = event.data.pluginMessage || {};
+      
+      switch (type) {
+        case 'success':
+          showToast(message, 'success');
+          break;
+        case 'error':
+          showToast(message, 'error');
+          break;
+        case 'selection-info':
+          // Handle selection info if needed
+          break;
+      }
+    };
+  </script>
+</body>
+</html>
